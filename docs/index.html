@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TodoRadar — 거미집 차트로 우선순위 정하는 할일 앱</title>
+<meta name="description" content="선호도·긴급성·난이도를 거미집(레이더) 차트로 채점해 오늘 할일 우선순위를 자동으로 정렬해주는 macOS 앱.">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #161a22;
+    --panel-2: #1c212b;
+    --border: #2b3244;
+    --text: #f1f3f7;
+    --text-dim: #adb6c5;
+    --accent: #e5394a;
+    --accent-soft: #ff8a80;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.7;
+  }
+  h1, h2 { font-family: "IBM Plex Sans KR", -apple-system, sans-serif; text-wrap: balance; }
+
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+  header.hero {
+    padding: 88px 0 56px;
+    text-align: center;
+  }
+  .icon {
+    width: 96px; height: 96px;
+    border-radius: 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 12px 32px rgba(229,57,74,0.35);
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 700;
+    margin: 0 0 16px;
+    letter-spacing: -0.01em;
+  }
+  .tagline {
+    color: var(--text-dim);
+    font-size: 1.15rem;
+    max-width: 560px;
+    margin: 0 auto 36px;
+  }
+
+  .install {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 10px 14px 20px;
+    max-width: 100%;
+  }
+  .install code {
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 0.98rem;
+    color: var(--accent-soft);
+    white-space: nowrap;
+    overflow-x: auto;
+  }
+  .install button {
+    flex-shrink: 0;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .install button:hover { background: #c92f3e; }
+  .install-row { display: flex; justify-content: center; margin-bottom: 14px; }
+  .alt-install {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+  }
+  .alt-install code { color: var(--text-dim); }
+
+  .shot {
+    width: 100%;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 24px 64px rgba(0,0,0,0.45);
+    margin: 48px 0 64px;
+    display: block;
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 64px;
+  }
+  .feature {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 20px;
+  }
+  .feature h2 {
+    font-size: 1.05rem;
+    margin: 0 0 8px;
+  }
+  .feature p {
+    color: var(--text-dim);
+    font-size: 0.92rem;
+    margin: 0;
+  }
+
+  .formula {
+    background: var(--panel-2);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 64px;
+  }
+  .formula h2 { font-size: 1.1rem; margin: 0 0 10px; }
+  .formula p { color: var(--text-dim); margin: 0 0 8px; font-size: 0.95rem; }
+  .formula code {
+    font-family: "SF Mono", Menlo, monospace;
+    color: var(--accent-soft);
+    background: rgba(255,255,255,0.06);
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    padding: 32px 0 72px;
+    border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--accent-soft); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    .features { grid-template-columns: 1fr; }
+    .install { flex-direction: column; align-items: stretch; }
+    .install code { white-space: normal; word-break: break-all; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <img class="icon" src="assets/icon.png" alt="TodoRadar 아이콘">
+      <h1>TodoRadar</h1>
+      <p class="tagline">선호도 · 긴급성 · 난이도로 할일을 채점하고, 거미집 차트의 넓이가 큰 순서대로 오늘의 우선순위를 정해주는 아주 작은 macOS 앱</p>
+
+      <div class="install-row">
+        <div class="install">
+          <code id="install-cmd">brew install --cask bemoregt/tap/todoradar</code>
+          <button onclick="copyInstall()">복사</button>
+        </div>
+      </div>
+      <p class="alt-install">Homebrew가 없다면 <a href="https://github.com/bemoregt/todoradar" style="color:var(--text-dim)">소스에서 직접 빌드</a>할 수도 있습니다.</p>
+    </header>
+
+    <img class="shot" src="assets/screenshot.png" alt="TodoRadar 앱 스크린샷 — 왼쪽 입력 폼과 오른쪽 점수순 할일 목록">
+
+    <section class="features">
+      <div class="feature">
+        <h2>🕸️ 거미집 차트</h2>
+        <p>선호도·긴급성·난이도 3축을 120˚ 간격 삼각형으로 그려, 모양만 봐도 어떤 할일인지 한눈에 들어옵니다.</p>
+      </div>
+      <div class="feature">
+        <h2>🔒 로컬 전용</h2>
+        <p>네트워크 통신이 전혀 없습니다. 할일은 내 맥 안에만 저장되고, 앱을 꺼도 그대로 남아있습니다.</p>
+      </div>
+      <div class="feature">
+        <h2>🍎 유니버설 바이너리</h2>
+        <p>Apple Silicon과 Intel Mac 모두에서 바로 실행됩니다.</p>
+      </div>
+    </section>
+
+    <div class="formula">
+      <h2>점수는 어떻게 매겨지나요</h2>
+      <p>세 축이 120˚씩 떨어진 삼각형의 실제 넓이를 점수로 씁니다: <code>넓이 = ½·sin(120˚)·(선호×긴급 + 긴급×쉬움 + 쉬움×선호)</code></p>
+      <p>난이도는 낮을수록 좋은 축이라, 차트에는 <code>쉬움 = 6 − 난이도</code>로 뒤집어서 반영합니다 — 좋아하고, 급하고, 쉬운 일일수록 삼각형이 커집니다.</p>
+    </div>
+
+    <footer>
+      <p><a href="https://github.com/bemoregt/todoradar">GitHub 저장소</a> · MIT License</p>
+    </footer>
+  </div>
+
+  <script>
+    function copyInstall() {
+      const text = document.getElementById('install-cmd').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('.install button');
+        const original = btn.textContent;
+        btn.textContent = '복사됨!';
+        setTimeout(() => { btn.textContent = original; }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>

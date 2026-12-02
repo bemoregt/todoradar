@@ -1,0 +1,6 @@
+.build/
+TodoRadar.app/
+TodoRadar.zip
+AppIcon.iconset/
+*.dSYM/
+.DS_Store
