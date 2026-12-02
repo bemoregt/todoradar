@@ -147,6 +147,26 @@
   .steps li { margin-bottom: 6px; }
   .steps li:last-child { margin-bottom: 0; }
 
+  .phone-shots {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 28px 0 8px;
+    flex-wrap: wrap;
+  }
+  .phone-shots img {
+    width: 220px;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 48px rgba(0,0,0,0.5);
+  }
+  .phone-shots figure { margin: 0; }
+  .phone-shots figcaption {
+    margin-top: 10px;
+    font-size: 0.82rem;
+    color: var(--text-dim);
+  }
+
   .shot {
     width: 100%;
     border-radius: 16px;
@@ -243,6 +263,17 @@
           <li>3. <b>"홈 화면에 추가"</b> 선택</li>
           <li>4. 홈 화면에 생긴 아이콘으로 실행 — 전체화면, 오프라인에서도 동작</li>
         </ol>
+
+        <div class="phone-shots">
+          <figure>
+            <img src="assets/iphone-edit.png" alt="아이폰에서 할일을 수정하는 화면, 기본 테마">
+            <figcaption>할일 수정 (기본 테마)</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/iphone-simple.png" alt="아이폰에서 심플 테마로 할일 목록을 보는 화면">
+            <figcaption>할일 목록 (심플 테마)</figcaption>
+          </figure>
+        </div>
       </div>
     </header>
 
