@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TodoRadar — 거미집 차트로 우선순위 정하는 할일 앱</title>
-<meta name="description" content="선호도·긴급성·난이도를 거미집(레이더) 차트로 채점해 오늘 할일 우선순위를 자동으로 정렬해주는 macOS 앱.">
+<meta name="description" content="선호도·긴급성·난이도를 거미집(레이더) 차트로 채점해 오늘 할일 우선순위를 자동으로 정렬해주는 macOS 앱 · 아이폰 웹앱.">
 <link rel="icon" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,6 +93,60 @@
   }
   .alt-install code { color: var(--text-dim); }
 
+  .platform-tabs {
+    display: inline-flex;
+    gap: 6px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 5px;
+    margin-bottom: 22px;
+  }
+  .platform-tab {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .platform-tab.active { background: var(--accent); color: #fff; }
+  .platform-panel { display: none; }
+  .platform-panel.active { display: block; }
+
+  .webapp-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.02rem;
+    padding: 14px 26px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+  .webapp-cta:hover { background: #c92f3e; }
+
+  .steps {
+    text-align: left;
+    max-width: 440px;
+    margin: 0 auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 22px;
+    font-size: 0.92rem;
+    color: var(--text-dim);
+  }
+  .steps li { margin-bottom: 6px; }
+  .steps li:last-child { margin-bottom: 0; }
+
   .shot {
     width: 100%;
     border-radius: 16px;
@@ -104,7 +158,7 @@
 
   .features {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 16px;
     margin-bottom: 64px;
   }
@@ -163,15 +217,33 @@
     <header class="hero">
       <img class="icon" src="assets/icon.png" alt="TodoRadar 아이콘">
       <h1>TodoRadar</h1>
-      <p class="tagline">선호도 · 긴급성 · 난이도로 할일을 채점하고, 거미집 차트의 넓이가 큰 순서대로 오늘의 우선순위를 정해주는 아주 작은 macOS 앱</p>
+      <p class="tagline">선호도 · 긴급성 · 난이도로 할일을 채점하고, 거미집 차트의 넓이가 큰 순서대로 오늘의 우선순위를 정해주는 아주 작은 앱</p>
 
-      <div class="install-row">
-        <div class="install">
-          <code id="install-cmd">brew install --cask bemoregt/tap/todoradar</code>
-          <button onclick="copyInstall()">복사</button>
-        </div>
+      <div class="platform-tabs" role="tablist">
+        <button class="platform-tab active" data-target="mac-panel">🖥️ Mac</button>
+        <button class="platform-tab" data-target="iphone-panel">📱 iPhone</button>
       </div>
-      <p class="alt-install">Homebrew가 없다면 <a href="https://github.com/bemoregt/todoradar" style="color:var(--text-dim)">소스에서 직접 빌드</a>할 수도 있습니다.</p>
+
+      <div id="mac-panel" class="platform-panel active">
+        <div class="install-row">
+          <div class="install">
+            <code id="install-cmd">brew install --cask bemoregt/tap/todoradar</code>
+            <button onclick="copyInstall()">복사</button>
+          </div>
+        </div>
+        <p class="alt-install">Homebrew가 없다면 <a href="https://github.com/bemoregt/todoradar" style="color:var(--text-dim)">소스에서 직접 빌드</a>할 수도 있습니다.</p>
+      </div>
+
+      <div id="iphone-panel" class="platform-panel">
+        <p class="alt-install" style="margin-bottom:16px">iOS는 애플 개발자 프로그램(유료) 없이는 앱스토어 밖 앱을 설치할 수 없어서, 대신 <b style="color:var(--text)">웹앱(PWA)</b>으로 만들었습니다 — 아이폰에서 아래 버튼으로 열고 홈 화면에 추가하면 앱처럼 아이콘이 생기고 전체화면으로 실행됩니다.</p>
+        <a class="webapp-cta" href="app/index.html">🕸️ 웹앱 열기</a>
+        <ol class="steps">
+          <li>1. 아이폰 <b>Safari</b>에서 위 버튼으로 웹앱을 엽니다 (사파리가 아니면 홈 화면 추가가 안 보일 수 있어요)</li>
+          <li>2. 하단 <b>공유 버튼</b>(□ 위에 ↑) 탭</li>
+          <li>3. <b>"홈 화면에 추가"</b> 선택</li>
+          <li>4. 홈 화면에 생긴 아이콘으로 실행 — 전체화면, 오프라인에서도 동작</li>
+        </ol>
+      </div>
     </header>
 
     <img class="shot" src="assets/screenshot.png" alt="TodoRadar 앱 스크린샷 — 왼쪽 입력 폼과 오른쪽 점수순 할일 목록">
@@ -189,6 +261,10 @@
         <h2>🍎 유니버설 바이너리</h2>
         <p>Apple Silicon과 Intel Mac 모두에서 바로 실행됩니다.</p>
       </div>
+      <div class="feature">
+        <h2>📱 아이폰 웹앱</h2>
+        <p>같은 디자인·계산식 그대로 브라우저에서 동작하는 웹앱으로도 쓸 수 있습니다. 설치 프로그램 없이 링크 하나로 바로.</p>
+      </div>
     </section>
 
     <div class="formula">
@@ -203,6 +279,15 @@
   </div>
 
   <script>
+    document.querySelectorAll('.platform-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.platform-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.platform-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.target).classList.add('active');
+      });
+    });
+
     function copyInstall() {
       const text = document.getElementById('install-cmd').textContent;
       navigator.clipboard.writeText(text).then(() => {
