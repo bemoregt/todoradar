@@ -1,0 +1,13 @@
+Origin: TodoRadar
+Label: TodoRadar
+Suite: stable
+Codename: flat
+Date: Thu, 03 Dec 2026 01:01:58 UTC
+Architectures: all
+Description: Personal apt repository for TodoRadar
+MD5Sum:
+ 39f0bda2f9d1fdbb167438fc7b88de52              734 Packages
+ e16f3f245e5a043f7c8fb6bb35d2f290              508 Packages.gz
+SHA256:
+ f8c2a02836670b05380bcadb4198f09b051a726fe99ee2b9f3de70bc1a1f9cec              734 Packages
+ fb2be93ae9f651f5400ce7f336381bad842fe870e5f50560725ac3a14a6b43ce              508 Packages.gz

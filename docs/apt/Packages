@@ -1,0 +1,18 @@
+Package: todoradar
+Version: 1.0.0
+Architecture: all
+Maintainer: bemoregt <bemoregt@users.noreply.github.com>
+Depends: python3, python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1 | gir1.2-webkit2-4.0
+Filename: ./todoradar_1.0.0_all.deb
+Size: 82432
+MD5sum: ceb5a48bc96dba910fe84f874660024e
+SHA1: 2caa8a3038e96f3d62711dadca86b1ff473557f7
+SHA256: bd1acd5bf7f9003dbe0e65338bf4c07ce15d41e01873fc9242ac5ff754425788
+Section: utils
+Priority: optional
+Homepage: https://bemoregt.github.io/todoradar/
+Description: Radar-chart todo prioritizer
+ TodoRadar scores each task by preference, urgency, and difficulty, then
+ visualizes it as a 3-axis radar chart and auto-sorts your list by the
+ chart's area so the most worthwhile tasks float to the top.
+

@@ -86,6 +86,19 @@
     font-family: inherit;
   }
   .install button:hover { background: #c92f3e; }
+  .install-block {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 16px 18px;
+  }
+  .install-block code {
+    white-space: pre;
+    overflow-x: auto;
+    display: block;
+    line-height: 1.6;
+  }
+  .install-block button { align-self: flex-end; }
   .install-row { display: flex; justify-content: center; margin-bottom: 14px; }
   .alt-install {
     color: var(--text-dim);
@@ -242,13 +255,14 @@
       <div class="platform-tabs" role="tablist">
         <button class="platform-tab active" data-target="mac-panel">🖥️ Mac</button>
         <button class="platform-tab" data-target="iphone-panel">📱 iPhone</button>
+        <button class="platform-tab" data-target="linux-panel">🐧 Ubuntu</button>
       </div>
 
       <div id="mac-panel" class="platform-panel active">
         <div class="install-row">
           <div class="install">
             <code id="install-cmd">brew install --cask bemoregt/tap/todoradar</code>
-            <button onclick="copyInstall()">복사</button>
+            <button onclick="copyInstall('install-cmd', this)">복사</button>
           </div>
         </div>
         <p class="alt-install">Homebrew가 없다면 <a href="https://github.com/bemoregt/todoradar" style="color:var(--text-dim)">소스에서 직접 빌드</a>할 수도 있습니다.</p>
@@ -274,6 +288,21 @@
             <figcaption>할일 목록 (심플 테마)</figcaption>
           </figure>
         </div>
+      </div>
+
+      <div id="linux-panel" class="platform-panel">
+        <p class="alt-install" style="margin-bottom:16px">공식 Ubuntu 저장소가 아닌 <b style="color:var(--text)">개인 apt 저장소</b>입니다 — 아래 명령으로 저장소를 한 번 등록해두면, 이후로는 <code>apt install todoradar</code> / <code>apt upgrade</code>로 설치와 업데이트가 됩니다.</p>
+        <div class="install-row">
+          <div class="install install-block">
+            <code id="install-cmd-linux">sudo tee /etc/apt/sources.list.d/todoradar.list &gt;/dev/null &lt;&lt;'EOF'
+deb [trusted=yes] https://bemoregt.github.io/todoradar/apt/ ./
+EOF
+sudo apt update
+sudo apt install todoradar</code>
+            <button onclick="copyInstall('install-cmd-linux', this)">복사</button>
+          </div>
+        </div>
+        <p class="alt-install">Ubuntu 20.04 이상 / Debian 계열, GTK3 + WebKitGTK 기반 데스크톱 앱입니다.</p>
       </div>
     </header>
 
@@ -319,10 +348,9 @@
       });
     });
 
-    function copyInstall() {
-      const text = document.getElementById('install-cmd').textContent;
+    function copyInstall(codeId, btn) {
+      const text = document.getElementById(codeId).textContent;
       navigator.clipboard.writeText(text).then(() => {
-        const btn = document.querySelector('.install button');
         const original = btn.textContent;
         btn.textContent = '복사됨!';
         setTimeout(() => { btn.textContent = original; }, 1500);
