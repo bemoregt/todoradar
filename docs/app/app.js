@@ -29,7 +29,11 @@
   function loadTasks() {
     try {
       const raw = localStorage.getItem(STORAGE_TASKS);
-      return raw ? JSON.parse(raw) : [];
+      const parsed = raw ? JSON.parse(raw) : [];
+      parsed.forEach((t) => {
+        if (!t.createdDate) t.createdDate = todayString();
+      });
+      return parsed;
     } catch {
       return [];
     }
@@ -37,6 +41,19 @@
 
   function saveTasks() {
     localStorage.setItem(STORAGE_TASKS, JSON.stringify(tasks));
+  }
+
+  function todayString() {
+    const d = new Date();
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const dd = String(d.getDate()).padStart(2, "0");
+    return `${d.getFullYear()}-${mm}-${dd}`;
+  }
+
+  function shortDate(dateStr) {
+    const parts = dateStr.split("-");
+    if (parts.length !== 3) return dateStr;
+    return `${Number(parts[1])}/${Number(parts[2])}`;
   }
 
   function easiness(difficulty) {
@@ -204,6 +221,7 @@
       tasks.push({
         id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
         isDone: false,
+        createdDate: todayString(),
         ...v
       });
     }
@@ -268,16 +286,22 @@
 
       const body = document.createElement("div");
       body.className = "task-body";
-      const titleEl = document.createElement("div");
+      const titleRow = document.createElement("div");
+      titleRow.className = "task-title-row";
+      const titleEl = document.createElement("span");
       titleEl.className = "task-title" + (task.isDone ? " done" : "");
       titleEl.textContent = task.title;
+      const dateEl = document.createElement("span");
+      dateEl.className = "task-date";
+      dateEl.textContent = shortDate(task.createdDate || todayString());
+      titleRow.append(titleEl, dateEl);
       const tags = document.createElement("div");
       tags.className = "task-tags";
       tags.innerHTML = `
         <span class="tag pink">선호 ${task.preference}</span>
         <span class="tag orange">긴급 ${task.urgency}</span>
         <span class="tag purple">난이도 ${task.difficulty}</span>`;
-      body.append(titleEl, tags);
+      body.append(titleRow, tags);
 
       const scoreEl = document.createElement("div");
       scoreEl.className = "task-score";
@@ -355,17 +379,17 @@
 
   function buildCSV() {
     const sorted = sortedTasks();
-    let csv = "순위,할일,선호도,긴급성,난이도,점수\n";
+    let csv = "날짜,순위,할일,선호도,긴급성,난이도,점수\n";
     sorted.forEach((task, i) => {
       const t = task.title.replace(/"/g, '""');
-      csv += `${i + 1},"${t}",${task.preference},${task.urgency},${task.difficulty},${score(task).toFixed(1)}\n`;
+      csv += `${task.createdDate || todayString()},${i + 1},"${t}",${task.preference},${task.urgency},${task.difficulty},${score(task).toFixed(1)}\n`;
     });
     return csv;
   }
 
   el("exportBtn").addEventListener("click", async () => {
     const csv = buildCSV();
-    const today = new Date().toISOString().slice(0, 10);
+    const today = todayString();
     const filename = `오늘의 할일_${today}.csv`;
     const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" });
 

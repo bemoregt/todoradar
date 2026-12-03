@@ -323,14 +323,30 @@ input#difficulty { accent-color: #b85cff; }
   min-width: 0;
 }
 
+.task-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
 .task-title {
   font-weight: 600;
   font-size: 0.95rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
 }
 .task-title.done { text-decoration: line-through; color: var(--text-dim); }
+
+.task-date {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-dim);
+  opacity: 0.8;
+}
 
 .task-tags {
   display: flex;
